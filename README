@@ -1,0 +1,9 @@
+Python study guide to reinforce my own learning and create a quick reference I can consult whenever needed -covering everything from the basics to building an API.
+
+The guide combines theory with practical examples, addressing Python fundamentals (types, class, functions, etc.) and backend concepts (API flow, how to use FastAPI and why, etc.) in an accessible format. The goal is to provide a useful resource not only for study but also for quickly reviewing concepts during development.
+
+The repository also includes a simple FastAPI project that demonstrates these concepts in action. You can clone the repository, run the application locally, and explore the examples using:
+
+`cd fastapi/simple_api && uvicorn main:app --reload`
+
+I did this to help myself and others who might also need a quick explanation of a Python concept.
