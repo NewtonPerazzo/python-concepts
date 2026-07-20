@@ -1,0 +1,146 @@
+Most common:
+
+Client - starts a communication with API. Ex.: React
+↓ 
+Request - message sended by client to API. Ex.: HTTP method, route, parameter, header, body, token, cookie
+↓ 
+Router - receives a request and identify which function will be used
+↓ 
+Service - has business rules
+↓ 
+Repository - access data. It is a layer between service and database
+↓ 
+Database - data storage. Ex.: PostgreSQL, MySQL, SQLite
+↓ 
+Response - response sended by API to client
+
+Path Parameter:
+Value included in a route - /products/{product_id}
+In FastAPI:
+FastAPI:
+@app.get("/products/{product_id}")
+def get_product(product_id: int):
+    pass
+
+Query Parameter:
+Sended after ? in URL
+/products?page=1&limit=10
+
+In FastAPI:
+@app.get("/products")
+def list_products(
+    page: int = 1,
+    limit: int = 10
+):
+    pass
+
+Body
+Has data sended to API
+{
+    "name": "Cake",
+    "price": 50.0
+}
+
+In FastAPI:
+from pydantic import BaseModel
+class ProductCreate(BaseModel):
+    name: str
+    price: float
+@app.post("/products")
+def create_product(product: ProductCreate):
+    pass
+
+Header:
+Has additional information
+Ex.:
+Content-Type: application/json 
+Authorization: Bearer token
+
+ORM:
+Allows you to work with the database using Python classes and objects
+
+Code example:
+
+Requisição - POST /products
+
+Body:
+{
+    "name": "Cake",
+    "price": 50.0,
+    "stock": 10
+}
+
+Router
+
+@router.post(
+    "/",
+    response_model=ProductResponse,
+    status_code=201
+)
+def create_product(
+    product_data: ProductCreate,
+    service: ProductService = Depends(
+        get_product_service
+    )
+):
+    return service.create_product(
+        product_data
+    )
+
+Service
+
+def create_product(
+    self,
+    product_data: ProductCreate
+) -> Product:
+    if product_data.price <= 0:
+        raise InvalidProductPriceException(
+            "Price must be greater than zero"
+        )
+
+    if product_data.stock < 0:
+        raise InvalidProductStockException(
+            "Stock cannot be negative"
+        )
+
+    product = Product(
+        name=product_data.name,
+        price=product_data.price,
+        stock=product_data.stock
+    )
+
+    return self.repository.save(product)
+
+Repository
+
+def save(
+    self,
+    product: Product
+) -> Product:
+    self.database.add(product)
+    self.database.commit()
+    self.database.refresh(product)
+
+    return product
+
+Database - consult
+
+INSERT INTO products (
+    name,
+    price,
+    stock
+)
+VALUES (
+    'Cake',
+    50.0,
+    10
+);
+
+
+Response - 201 Created:
+{
+    "id": 1,
+    "name": "Cake",
+    "price": 50.0,
+    "stock": 10
+}

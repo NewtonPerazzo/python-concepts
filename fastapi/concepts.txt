@@ -1,0 +1,157 @@
+FastAPI is a Python framework used to create WebAPIs
+
+We can create:
+- backend for React and Next
+- E-Commerce
+- Microsservices
+
+Framework gives read structure and tools to develop an application
+
+Ex.:
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/products/{product_id}")
+def get_product(product_id: int):
+    return {
+        "product_id": product_id
+    }
+
+API defines how other applications can access some features or datas from a system -  Application Programming Interface
+
+The REST API organizes endpoints based on resources:
+GET    /products
+GET    /products/{product_id}
+POST   /products
+PUT    /products/{product_id}
+DELETE /products/{product_id}
+
+GET - Read / Retrieve data
+POST - Create a new resource
+PUT - Replace / Completely update a resource
+PATCH - Partially update a resource
+DELETE - Remove a resourceNoNoYes
+HEAD - Read metadata only (headers, no body)
+OPTIONS - Check allowed methods and capabilities
+
+How FastAPI works?
+Client
+  ↓
+HTTP Request
+  ↓
+FastAPI finds route
+  ↓
+Data validation
+  ↓
+Execute a function
+  ↓
+Convert response to JSON
+  ↓
+Send a response HTTP
+
+Type Hints - FastAPI uses type hints from Python
+@app.get("/products/{product_id}")
+def get_product(product_id: int):
+    return {
+        "id": product_id
+    }
+
+Or makes an automatic validation:
+from pydantic import BaseModel
+
+
+class ProductCreate(BaseModel):
+    name: str
+    price: float
+    stock: int
+
+@app.post("/products")
+def create_product(product: ProductCreate):
+    return product
+
+FastAPI validate automatically if:
+name is string
+price is float
+stock is int
+
+A dict in python is converted to JSON:
+return {
+    "name": "Cake",
+    "price": 50.0
+}
+->
+{
+    "name": "Cake",
+    "price": 50.0
+}
+
+FastAPI gives automatically a documentation on OpenAPI and Swagger based:
+http://127.0.0.1:8000/docs
+
+Dependencies injection - FastAPI gives your own dependency injection for database and authentication, for example
+from fastapi import Depends
+
+
+def get_database():
+    database = Database()
+
+    try:
+        yield database
+    finally:
+        database.close()
+
+
+@app.get("/products")
+def list_products(
+    database=Depends(get_database)
+):
+    return database.get_products()
+
+Async - used for async consults, external APIs consults, file access, network comunication
+@app.get("/products")
+async def list_products():
+    return {
+        "products": []
+    }
+
+Creating a project with FastAPI:
+
+mkdir fastapi-study
+cd fastapi-study
+python -m venv .venv
+.venv\Scripts\activate
+pip install "fastapi[standard]"
+pip install "uvicorn[standard]"
+
+
+main.py:
+    from fastapi import FastAPI
+
+    app = FastAPI() # create an application
+
+    @app.get("/") # create a route
+    def root(): # create a function to be executed
+        return {
+            "message": "FastAPI is running"
+        }
+
+To run: 
+fastapi dev main.py -> http://127.0.0.1:8000
+OR:
+uvicorn main:app --reload
+
+Flask: 
+    - WSGI based
+    - to use ORM, authentication, serialier you need install extensions or libs
+    - doesn't have focus on type hints
+    - more general, FastAPI has focus in APIs
+
+Django:
+    - completed and high level
+    - has a lot of features: ORM, sessions, authentication, forms, HTML templates   
+
+    DRF:
+        - created to make easier API development with Django
+
+

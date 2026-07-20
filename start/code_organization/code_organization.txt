@@ -1,0 +1,104 @@
+Code organization is a way to organizate a project for improve the readability and maintenance
+
+Module - is a python file: products.py
+Package - is a folder that contains related code
+ex.:
+project/
+├── main.py
+└── products/
+    ├── __init__.py - indicates that this folder is a package
+    ├── model.py
+    ├── service.py
+    └── repository.py
+
+Small project:
+project/
+├── main.py
+├── models.py
+├── services.py
+└── requirements.txt
+
+Medium project:
+project/
+├── app/
+│   ├── __init__.py
+│   ├── main.py
+│   ├── models/
+│   │   ├── __init__.py
+│   │   └── product.py
+│   ├── schemas/
+│   │   ├── __init__.py
+│   │   └── product.py
+│   ├── services/
+│   │   ├── __init__.py
+│   │   └── product.py
+│   └── repositories/
+│       ├── __init__.py
+│       └── product.py
+├── tests/
+├── requirements.txt
+└── README.md
+
+API Backend Project:
+app/
+├── api/product.py
+├── models/product.py
+├── schemas/product.py
+├── services/product.py
+├── repositories/product.py
+├── core/
+    ├── config.py
+    ├── database.py
+    └── security.py
+└── utils/
+
+Or, by domain:
+app/
+├── products/
+│   ├── model.py
+│   ├── schema.py
+│   ├── service.py
+│   ├── repository.py
+│   └── router.py
+├── users/
+│   ├── model.py
+│   ├── schema.py
+│   ├── service.py
+│   ├── repository.py
+│   └── router.py
+└── orders/
+    ├── model.py
+    ├── schema.py
+    ├── service.py
+    ├── repository.py
+    └── router.py
+
+FastAPI:
+app/
+├── main.py
+├── api/
+│   └── v1/
+│       ├── routes.py
+│       └── routers/
+│           ├── products.py
+│           └── users.py
+├── core/
+│   ├── config.py
+│   ├── database.py
+│   ├── dependencies.py
+│   └── security.py
+├── models/
+│   ├── product.py
+│   └── user.py
+├── schemas/
+│   ├── product.py
+│   └── user.py
+├── services/
+│   ├── product.py
+│   └── user.py
+├── repositories/
+│   ├── product.py
+│   └── user.py
+└── exceptions/
+    ├── product.py
+    └── user.py

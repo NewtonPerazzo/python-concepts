@@ -1,0 +1,58 @@
+Python is an interpreted language, dinamically and strongly typed
+
+How It works:
+
+Python code
+      ↓
+Python interpreter (CPython)
+      ↓
+Bytecode (.pyc)
+      ↓
+Python Virtual Machine (PVM)
+      ↓
+Operation System
+      ↓
+Result
+
+Basically, you execute `python main.py`
+
+- Simple syntax
+- Uses identation
+- Multiplatform (Windows, Mac and Linux)
+- Open Source
+
+Dinamic Typing:
+age = 25
+age = "Twenty Five" // ok
+
+Strong Typing - Python doesn't convert implicitly:
+"5" + 1 // TypeError
+int("5") + 1 // 6 as result ok - you need convert
+
+JavaScript:
+    - weakly typed (converts implicitly)
+    - uses {}
+    - as Python, uses dinamic Typing
+
+.NET (C#):
+    - statically typed (needs declare variable type)
+    - uses {}
+    - strongly typed
+
+Mutable objects (lists, dict) have your memory space shared
+Simples values (int, str) use your own momeory space each one
+Ex.:
+    a = [1, 2, 3]
+    b = a
+
+    a ──┐
+        ├──> [1, 2, 3]
+    b ──┘
+
+    b.append(4)
+    print(a)  # [1, 2, 3, 4]
+    ----------
+    a = 10
+    b = a
+    b = 20
+    print(a)  # 10
